@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center p-5 mb-4 bg-light rounded-3">
+    <h1 class="display-5 fw-bold">Find Your Niche</h1>
+    <p class="fs-4">Enter a job title to scrape and add it to our database.</p>
+    
+    <form action="/" method="post" class="d-inline-flex position-relative">
+        <input type="text" name="job_title" id="job-search-input" class="form-control form-control-lg me-2" placeholder="e.g., Data Scientist" required autocomplete="off">
+        <button type="submit" class="btn btn-primary btn-lg">Scrape</button>
+        <div id="suggestions-box" class="list-group position-absolute w-100" style="top: 100%; z-index: 10;"></div>
+    </form>
+</div>
+<br>
+<script>
+    const searchInput = document.getElementById('job-search-input');
+    const suggestionsBox = document.getElementById('suggestions-box');
+
+    // Listen for input in the search box
+    searchInput.addEventListener('input', async function() {
+        const query = searchInput.value;
+
+        if (query.length < 2) { // Don't search for less than 2 characters
+            suggestionsBox.innerHTML = '';
+            return;
+        }
+
+        // Fetch suggestions from our new Flask endpoint
+        const response = await fetch(`/autocomplete?term=${query}`);
+        const suggestions = await response.json();
+
+        // Clear previous suggestions
+        suggestionsBox.innerHTML = '';
+
+        // Display new suggestions
+        suggestions.forEach(suggestion => {
+            const suggestionItem = document.createElement('a');
+            suggestionItem.className = 'list-group-item list-group-item-action';
+            suggestionItem.textContent = suggestion;
+            suggestionItem.href = '#'; // Make it clickable
+            suggestionItem.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default link behavior
+                searchInput.value = suggestion; // Fill input with suggestion
+                suggestionsBox.innerHTML = ''; // Hide suggestions box
+            });
+            suggestionsBox.appendChild(suggestionItem);
+        });
+    });
+</script>
+{% endblock %}

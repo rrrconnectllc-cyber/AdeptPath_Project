@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1 class="mb-3">Scraping Results for "<strong>{{ job_title }}</strong>"</h1>
+    <p class="lead">We found and saved the following {{ jobs|length }} jobs to our database.</p>
+    <hr>
+
+    {% for job in jobs %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.job_title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ job.company_name }}</h6>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            Sorry, we couldn't find any jobs for that search term. Please try another.
+        </div>
+    {% endfor %}
+
+    <div class="mt-4">
+        <a href="/" class="btn btn-primary">Scrape Another Job</a>
+        <a href="/analysis" class="btn btn-secondary">View Bridge Analysis</a>
+    </div>
+{% endblock %}

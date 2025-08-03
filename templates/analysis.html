@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Bridge Company Analysis</h1>
+    <p class="lead">These companies are hiring for multiple roles we're tracking, making them great places for career growth.</p>
+    <hr>
+    
+    {% for company, count in companies %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">{{ company }}</h5>
+                <p class="card-text">Hiring for <strong>{{ count }}</strong> different tracked roles.</p>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No bridge companies found with the current data.</div>
+    {% endfor %}
+{% endblock %}
